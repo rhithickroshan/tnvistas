@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Heritage Places of Tamil Nadu</title>
+    <meta name="theme-color" content="#8B0000">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Heritage Theme Palette */
+            --primary-royal: #8B0000; /* Deep Maroon/Red */
+            --secondary-gold: #D4AF37; /* Metallic Gold */
+            --accent-cream: #FFF8E7; /* Heritage Paper/Sandstone */
+            --background-stone: #F9F7F2;
+            --text-dark: #2C1810;
+            --text-muted: #5D4037;
+            --card-bg: #FFFFFF;
+            --shadow: 0 8px 20px rgba(139, 0, 0, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: var(--background-stone);
+            color: var(--text-dark);
+            min-height: 100vh;
+            /* Subtle temple pattern */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 55 L5 55 Z' fill='none' stroke='%238B0000' stroke-width='1' stroke-opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        /* Fixed Background Overlay */
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(249, 247, 242, 0.8) 0%, rgba(249, 247, 242, 0.98) 100%);
+            z-index: -1; backdrop-filter: blur(2px);
+        }
+
+        /* Header */
+        .header-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 15px 20px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            color: var(--primary-royal);
+            font-size: 18px;
+            text-decoration: none;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(139, 0, 0, 0.08);
+            margin-right: 12px;
+            transition: 0.3s;
+        }
+
+        .back-btn:active {
+            background: rgba(139, 0, 0, 0.2);
+        }
+
+        .page-title {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--primary-royal);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* Search Bar */
+        .search-container { position: relative; }
+        .search-icon {
+            position: absolute; left: 15px; top: 50%;
+            transform: translateY(-50%); color: var(--secondary-gold);
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        .search-input:focus { border-color: var(--primary-royal); box-shadow: 0 0 0 4px rgba(139, 0, 0, 0.05); }
+
+        /* Content Area */
+        .content-container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        /* District Sections */
+        .district-section {
+            margin-bottom: 35px;
+        }
+
+        .district-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 15px;
+            color: #fff;
+            background: var(--primary-royal);
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(139, 0, 0, 0.2);
+            border: 1px solid var(--secondary-gold);
+        }
+
+        .district-title i { margin-right: 6px; color: var(--secondary-gold); }
+
+        /* Heritage Cards */
+        .place-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.2s ease;
+            overflow: hidden;
+        }
+
+        .place-card:active {
+            transform: scale(0.98);
+        }
+
+        .place-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+            display: block;
+            background-color: #EAEAEA; /* Fallback if image isn't loaded yet */
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .place-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 10px;
+        }
+
+        .place-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-royal);
+            line-height: 1.4;
+        }
+
+        .rating {
+            font-size: 12px;
+            color: #FFD700;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .place-details {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .place-details p { margin-bottom: 8px; }
+        .place-details i { width: 20px; color: var(--secondary-gold); text-align: center; }
+        .place-details strong { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;}
+
+        /* Location Button */
+        .location-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--accent-cream);
+            color: var(--primary-royal);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .location-btn i { margin-right: 6px; }
+        .location-btn:hover, .location-btn:active { background: var(--primary-royal); color: #fff; }
+
+        /* No Results Message */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <header class="header-container">
+        <div class="nav-top">
+            <a href="#" class="back-btn"><i class="fas fa-chevron-left"></i></a>
+            <div class="page-title">Tamil Nadu Heritage</div>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by district or place name...">
+        </div>
+    </header>
+
+    <main class="content-container">
+        <div id="noResults" class="no-results">
+            <i class="fas fa-monument fa-2x" style="margin-bottom: 10px; color: var(--secondary-gold);"></i><br>
+            No heritage places found. Try a different search.
+        </div>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Chengalpattu District</h2>
+            
+            <div class="place-card">
+                <img src="mahabalipuram.jpg" alt="Mahabalipuram" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">1. Mahabalipuram (Mamallapuram)</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> UNESCO World Heritage Site</p>
+                        <p><strong><i class="fas fa-hammer"></i> Built By:</strong> Pallava kings (7th century)</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Shore Temple, Pancha Rathas, rock carvings</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Mahabalipuram" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Thanjavur District</h2>
+            
+            <div class="place-card">
+                <img src="brihadeeswarar.jpg" alt="Brihadeeswarar Temple" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">2. Brihadeeswarar Temple</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> 1000+ year old Chola masterpiece</p>
+                        <p><strong><i class="fas fa-hammer"></i> Built By:</strong> Raja Raja Chola I</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Massive granite structure, no shadow at noon myth</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Brihadeeswarar+Temple" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Madurai District</h2>
+            
+            <div class="place-card">
+                <img src="meenakshi_temple.jpg" alt="Madurai Meenakshi Temple" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">3. Madurai Meenakshi Temple</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> One of the oldest continuously functioning temples</p>
+                        <p><strong><i class="fas fa-hammer"></i> Built By:</strong> Dravidian architecture peak</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Colorful gopurams, 1000 pillar hall</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Meenakshi+Temple" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="thirumalai_nayakkar.jpg" alt="Thirumalai Nayakkar Mahal" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">6. Thirumalai Nayakkar Mahal</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> Indo-Saracenic architecture</p>
+                        <p><strong><i class="fas fa-hammer"></i> Built By:</strong> Nayak king</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Huge pillars, royal court hall</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Thirumalai+Nayakkar+Mahal" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Ariyalur District</h2>
+            
+            <div class="place-card">
+                <img src="gangaikonda_cholapuram.jpg" alt="Gangaikonda Cholapuram" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">4. Gangaikonda Cholapuram</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> Capital of Chola empire</p>
+                        <p><strong><i class="fas fa-hammer"></i> Built By:</strong> Rajendra Chola I</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Similar to Thanjavur temple but more refined</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Gangaikonda+Cholapuram" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Darasuram (Kumbakonam)</h2>
+            
+            <div class="place-card">
+                <img src="airavatesvara.jpg" alt="Airavatesvara Temple" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">5. Airavatesvara Temple</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> UNESCO heritage (Chola temples group)</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Musical stone steps</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Airavatesvara+Temple" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Villupuram District</h2>
+            
+            <div class="place-card">
+                <img src="gingee_fort.jpg" alt="Gingee Fort" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">7. Gingee Fort</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> “Troy of the East”</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Hill fort, military architecture</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Gingee+Fort" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Chennai District</h2>
+            
+            <div class="place-card">
+                <img src="fort_st_george.jpg" alt="Fort St. George" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">8. Fort St. George</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> First British fort in India</p>
+                        <p><strong><i class="fas fa-hammer"></i> Built By:</strong> Colonial history</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Museum, British-era artifacts</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Fort+St+George" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Sivaganga District</h2>
+            
+            <div class="place-card">
+                <img src="chettinad_mansions.jpg" alt="Chettinad Heritage Mansions" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">9. Chettinad Heritage Mansions</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> Rich merchant architecture</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Athangudi tiles, Burma teak wood</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Chettinad+Karaikudi" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Cuddalore District</h2>
+            
+            <div class="place-card">
+                <img src="chidambaram.jpg" alt="Chidambaram Nataraja Temple" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">10. Chidambaram Nataraja Temple</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> Represents space (Akasha element)</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Cosmic dance of Shiva</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Chidambaram+Temple" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Ramanathapuram District</h2>
+            
+            <div class="place-card">
+                <img src="rameswaram.jpg" alt="Rameswaram Temple" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">11. Rameswaram Temple</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> One of Char Dham pilgrimage sites</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Longest temple corridor in India</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Rameswaram+Temple" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Vellore District</h2>
+            
+            <div class="place-card">
+                <img src="vellore_fort.jpg" alt="Vellore Fort" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">12. Vellore Fort & Jalakandeswarar Temple</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-star"></i> Special:</strong> Fort surrounded by water moat</p>
+                        <p><strong><i class="fas fa-fire"></i> Famous for:</strong> Strong military design + temple inside</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Vellore+Fort" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const districtSections = document.querySelectorAll('.district-section');
+            const noResultsMsg = document.getElementById('noResults');
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                let totalVisibleCards = 0;
+
+                districtSections.forEach(section => {
+                    const districtTitle = section.querySelector('.district-title').innerText.toLowerCase();
+                    const placeCards = section.querySelectorAll('.place-card');
+                    let sectionHasVisibleCards = false;
+
+                    // Check if the entire district matches the search term
+                    const districtMatches = districtTitle.includes(searchTerm);
+
+                    placeCards.forEach(card => {
+                        const placeTitle = card.querySelector('.place-title').innerText.toLowerCase();
+                        
+                        // Show card if district matches OR specific place matches
+                        if (districtMatches || placeTitle.includes(searchTerm)) {
+                            card.style.display = 'block';
+                            sectionHasVisibleCards = true;
+                            totalVisibleCards++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    // Hide the entire section if no cards match inside it
+                    section.style.display = sectionHasVisibleCards ? 'block' : 'none';
+                });
+
+                // Show "No Results" message if nothing matches
+                noResultsMsg.style.display = totalVisibleCards === 0 ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

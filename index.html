@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tamil Vistas</title>
+    <meta name="description" content="Explore the traditional wonders of Tamil Nadu.">
+    <meta name="theme-color" content="#631D22">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tamil Vistas">
+
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-maroon: #631D22;
+            --secondary-gold: #B08D57;
+            --background-cream: #F4EBD9;
+            --text-dark: #2C1E1E;
+            --text-light: #FFFFFF;
+            --border-radius-lg: 24px;
+            --shadow-soft: 0 4px 15px rgba(99, 29, 34, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: var(--background-cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5z' fill='%23b08d57' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        #video-background-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+        }
+        #video-background { width: 100%; height: 100%; object-fit: cover; }
+        .video-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(244, 235, 217, 0.85); z-index: -1; backdrop-filter: blur(2px);
+        }
+
+        .app-container { max-width: 430px; margin: 0 auto; min-height: 100vh; padding: 20px; position: relative; }
+
+        .hero-section {
+            position: relative; border-radius: var(--border-radius-lg); overflow: hidden;
+            margin-bottom: 30px; margin-top: 10px; height: 350px; border: 2px solid var(--secondary-gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .hero-image { width: 100%; height: 100%; object-fit: cover; }
+        
+        .hero-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 60%;
+            background: linear-gradient(to top, rgba(99, 29, 34, 0.95), transparent);
+            display: flex; align-items: flex-end; justify-content: center; padding-bottom: 30px;
+        }
+        .hero-title {
+            font-family: 'Cinzel Decorative', cursive; color: var(--text-light);
+            font-size: 34px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); letter-spacing: 1px;
+        }
+
+        .nav-section { padding: 10px 0; }
+        .category-row { display: flex; justify-content: space-between; margin-bottom: 25px; padding: 0 10px; }
+        .category-row.centered { justify-content: center; gap: 40px; }
+        .category-item {
+            display: flex; flex-direction: column; align-items: center; text-decoration: none;
+            color: var(--text-dark); width: 80px;
+        }
+        .icon-circle {
+            width: 70px; height: 70px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--background-cream), #e3d6c0);
+            border: 2px solid var(--secondary-gold); display: flex; justify-content: center;
+            align-items: center; margin-bottom: 10px; box-shadow: var(--shadow-soft); overflow: hidden;
+        }
+        .icon-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .icon-circle i { font-size: 30px; color: var(--primary-maroon); }
+
+        .category-label-eng { font-weight: 700; font-size: 13px; color: var(--primary-maroon); text-transform: uppercase; margin-bottom: 2px; }
+        .category-label-tam { font-size: 12px; color: var(--secondary-gold); }
+
+        .planner-section { margin-top: 40px; margin-bottom: 25px; }
+        .planner-btn {
+            display: flex; align-items: center; justify-content: space-between; width: 100%;
+            padding: 20px 25px; background: linear-gradient(135deg, var(--primary-maroon), #4a1519);
+            color: var(--secondary-gold); text-decoration: none; border-radius: var(--border-radius-lg);
+            border: 2px solid var(--secondary-gold); box-shadow: 0 6px 20px rgba(99, 29, 34, 0.3);
+            position: relative; overflow: hidden;
+        }
+        .planner-content { display: flex; align-items: center; z-index: 1; }
+        .planner-icon-container {
+            width: 50px; height: 50px; margin-right: 15px; border-radius: 50%;
+            background: rgba(176, 141, 87, 0.2); display: flex; justify-content: center;
+            align-items: center; border: 1px solid var(--secondary-gold); flex-shrink: 0;
+        }
+        .planner-icon-container img { width: 30px; height: 30px; object-fit: contain; }
+        
+        .planner-text h3 { 
+            font-family: 'Cinzel Decorative', cursive; 
+            font-size: 15px; 
+            color: white; 
+            margin-bottom: 4px; 
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+        .planner-text p { font-size: 11px; opacity: 0.8; color: #f4ebd9; }
+        .planner-arrow { font-size: 20px; z-index: 1; margin-left: 10px; }
+
+        .ai-project-info {
+            text-align: center;
+            padding: 0 15px;
+            margin-bottom: 30px;
+        }
+        .ai-project-info h4 {
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .ai-project-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        #install-container {
+            position: fixed; 
+            bottom: 30px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            z-index: 100; 
+            display: none; 
+            width: 80%; 
+            max-width: 300px;
+        }
+        
+        .install-btn {
+            width: 100%; 
+            padding: 15px; 
+            background-color: var(--secondary-gold);
+            color: var(--primary-maroon); 
+            border: none; 
+            border-radius: 30px;
+            font-family: 'Merriweather', serif; 
+            font-weight: 700; 
+            font-size: 16px;
+            cursor: pointer; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3); 
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px;
+        }
+        
+        .spacer-bottom { height: 100px; }
+    </style>
+</head>
+<body>
+    <div id="video-background-container">
+        <div class="video-overlay"></div>
+        <video autoplay muted loop playsinline id="video-background">
+            <source src="back.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <main class="app-container">
+        <section class="hero-section">
+            <img src="mix.png" alt="Tamil Vistas Hero" class="hero-image">
+            <div class="hero-overlay">
+                <h1 class="hero-title">Tamil Vistas</h1>
+            </div>
+        </section>
+
+        <nav class="nav-section">
+            <div class="category-row">
+                <a href="temples.html" class="category-item">
+                    <div class="icon-circle">
+                        <img src="temple.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" alt="Temples">
+                        <i class="fas fa-gopuram" style="display:none"></i>
+                    </div>
+                    <span class="category-label-eng">TEMPLES</span>
+                    <span class="category-label-tam">கோயில்</span>
+                </a>
+                
+                <a href="hills.html" class="category-item">
+                    <div class="icon-circle">
+                        <img src="hills.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" alt="Hills">
+                        <i class="fas fa-mountain" style="display:none"></i>
+                    </div>
+                    <span class="category-label-eng">HILLS</span>
+                    <span class="category-label-tam">மலை</span>
+                </a>
+
+                <a href="beaches.html" class="category-item">
+                    <div class="icon-circle">
+                        <img src="beaches.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" alt="Beaches">
+                        <i class="fas fa-umbrella-beach" style="display:none"></i>
+                    </div>
+                    <span class="category-label-eng">BEACHES</span>
+                    <span class="category-label-tam">கடற்கரை</span>
+                </a>
+            </div>
+
+            <div class="category-row centered">
+                <a href="heritage.html" class="category-item">
+                    <div class="icon-circle">
+                        <img src="heritage.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" alt="Heritage">
+                        <i class="fas fa-landmark" style="display:none"></i>
+                    </div>
+                    <span class="category-label-eng">HERITAGE</span>
+                    <span class="category-label-tam">பாரம்பரியம்</span>
+                </a>
+
+                <a href="nature.html" class="category-item">
+                    <div class="icon-circle">
+                        <img src="nature.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" alt="Nature">
+                        <i class="fas fa-leaf" style="display:none"></i>
+                    </div>
+                    <span class="category-label-eng">NATURE</span>
+                    <span class="category-label-tam">இயற்கை</span>
+                </a>
+            </div>
+        </nav>
+
+        <section class="planner-section">
+            <a href="tripplanner.html" class="planner-btn">
+                <div class="planner-content">
+                    <div class="planner-icon-container">
+                        <img src="tripplanner.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" alt="Plan">
+                        <i class="fas fa-robot" style="display:none; color: var(--secondary-gold); font-size: 20px;"></i>
+                    </div>
+                    <div class="planner-text">
+                        <h3>Make a Trip Plan With Our AI</h3>
+                        <p>Harnessing AI to create your perfect curated journey.</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right planner-arrow"></i>
+            </a>
+        </section>
+
+        <section class="ai-project-info">
+            <h4>OUR AI-POWERED PROJECT</h4>
+            <p>Harnessing the power of advanced AI, we are building a tool to create genuinely personalized itineraries. This project focuses on connecting you to authentic Tamil Nadu—its deep-rooted traditions and breathtaking natural landscapes—with optimized, insightful trip planning that generic services cannot provide.</p>
+        </section>
+
+        <div class="spacer-bottom"></div>
+    </main>
+
+    <div id="install-container">
+        <button id="install-button" class="install-btn">
+            <i class="fas fa-download"></i> Install App
+        </button>
+    </div>
+
+    <script>
+        // FIX 3: Changed the path to be more deployment friendly
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registered', reg))
+                    .catch(err => console.log('Service Worker failed', err));
+            });
+        }
+
+        let deferredPrompt;
+        const installContainer = document.getElementById('install-container');
+        const installButton = document.getElementById('install-button');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installContainer.style.display = 'block';
+            console.log("Install Prompt Ready");
+        });
+
+        installButton.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response to the install prompt: ${outcome}`);
+                deferredPrompt = null;
+                installContainer.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            installContainer.style.display = 'none';
+            deferredPrompt = null;
+            console.log('PWA was installed');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Temples of Tamil Nadu</title>
+    <meta name="theme-color" content="#631D22">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-maroon: #631D22;
+            --secondary-gold: #B08D57;
+            --background-cream: #F4EBD9;
+            --text-dark: #2C1E1E;
+            --text-light: #FFFFFF;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 4px 15px rgba(99, 29, 34, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: var(--background-cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            /* Traditional pattern texture */
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5z' fill='%23b08d57' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Fixed Background Video */
+        #video-background-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+        }
+        #video-background { width: 100%; height: 100%; object-fit: cover; }
+        .video-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(244, 235, 217, 0.92); z-index: -1; backdrop-filter: blur(3px);
+        }
+
+        /* Header */
+        .header-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(244, 235, 217, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(176, 141, 87, 0.3);
+        }
+
+        .nav-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            color: var(--primary-maroon);
+            font-size: 20px;
+            text-decoration: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(176, 141, 87, 0.1);
+            margin-right: 15px;
+        }
+
+        .page-title {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--primary-maroon);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+        }
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-gold);
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 25px;
+            border: 1px solid var(--secondary-gold);
+            background: #fff;
+            font-family: 'Merriweather', serif;
+            font-size: 14px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .search-input:focus {
+            border-color: var(--primary-maroon);
+            box-shadow: 0 0 0 3px rgba(99, 29, 34, 0.1);
+        }
+
+        /* Temple List */
+        .content-container {
+            padding: 20px;
+            padding-bottom: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .temple-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(176, 141, 87, 0.3);
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-image-container {
+            height: 180px;
+            width: 100%;
+            background-color: #ddd;
+            position: relative;
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .district-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-maroon);
+            color: var(--secondary-gold);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .card-details {
+            padding: 20px;
+            padding-bottom: 10px;
+        }
+
+        .temple-name {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--primary-maroon);
+            font-size: 18px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .temple-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .action-row {
+            padding: 0 20px 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .visit-btn {
+            color: var(--secondary-gold);
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s;
+        }
+
+        .visit-btn:hover, .visit-btn:active {
+            color: var(--primary-maroon);
+        }
+        
+        /* Empty State */
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--secondary-gold);
+            display: none;
+        }
+        .no-results i { font-size: 40px; margin-bottom: 15px; opacity: 0.5; }
+        
+    </style>
+</head>
+<body>
+
+    <div id="video-background-container">
+        <div class="video-overlay"></div>
+        <video autoplay muted loop playsinline id="video-background">
+            <source src="back.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="header-container">
+        <div class="nav-top">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="page-title">Temples</h1>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search temple or district...">
+        </div>
+    </div>
+
+    <div class="content-container" id="templeList">
+        
+        <div class="temple-card" data-name="gangaikonda cholapuram brihadeeswarar" data-district="ariyalur">
+            <div class="card-image-container">
+                <span class="district-badge">Ariyalur</span>
+                <img src="GangaikondaCholapuramBrihadeeswararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Ariyalur+Temple'" class="card-image" alt="Gangaikonda Cholapuram">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Gangaikonda Cholapuram Brihadeeswarar</h2>
+                <p class="temple-desc">Built by Rajendra Chola I to celebrate his northern victories. A Chola-era Shiva temple with architectural finesse that rivals Thanjavur—less crowd, same divine punch.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Gangaikonda+Cholapuram+Brihadeeswarar+Temple+Ariyalur" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="thiruporur murugan" data-district="chengalpattu">
+            <div class="card-image-container">
+                <span class="district-badge">Chengalpattu</span>
+                <img src="ThiruporurMuruganTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Murugan+Temple'" class="card-image" alt="Thiruporur Murugan">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Thiruporur Murugan Temple</h2>
+                <p class="temple-desc">One of the most powerful Murugan temples near Chennai. Famous for victory over obstacles—students, soldiers, and starters swear by this place.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Thiruporur+Murugan+Temple+Chengalpattu" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="kapaleeshwarar" data-district="chennai">
+            <div class="card-image-container">
+                <span class="district-badge">Chennai</span>
+                <img src="KapaleeshwararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Kapaleeshwarar'" class="card-image" alt="Kapaleeshwarar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Kapaleeshwarar Temple</h2>
+                <p class="temple-desc">Classic Dravidian-style Shiva temple in the heart of old Madras. Loud streets outside, deep calm inside—pure Chennai soul.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Kapaleeshwarar+Temple+Chennai" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="parthasarathy" data-district="chennai">
+            <div class="card-image-container">
+                <span class="district-badge">Chennai</span>
+                <img src="ParthasarathyTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Parthasarathy'" class="card-image" alt="Parthasarathy">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Parthasarathy Temple</h2>
+                <p class="temple-desc">One of the oldest temples in Chennai, dedicated to Krishna as Arjuna’s charioteer. Rare and historically rich Vaishnavite shrine.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Parthasarathy+Temple+Chennai" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="marudhamalai murugan" data-district="coimbatore">
+            <div class="card-image-container">
+                <span class="district-badge">Coimbatore</span>
+                <img src="MarudhamalaiMuruganTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Marudhamalai'" class="card-image" alt="Marudhamalai Murugan">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Marudhamalai Murugan Temple</h2>
+                <p class="temple-desc">Hilltop Murugan temple linked with siddhars and medicinal herbs. Known for healing and mental clarity.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Marudhamalai+Murugan+Temple+Coimbatore" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="eachanari vinayagar" data-district="coimbatore">
+            <div class="card-image-container">
+                <span class="district-badge">Coimbatore</span>
+                <img src="EachanariVinayagarTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Eachanari+Vinayagar'" class="card-image" alt="Eachanari Vinayagar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Eachanari Vinayagar Temple</h2>
+                <p class="temple-desc">Home to a massive Vinayagar idol. People come here before starting businesses, marriages, and life decisions.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Eachanari+Vinayagar+Temple+Coimbatore" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="devanathaswamy" data-district="cuddalore">
+            <div class="card-image-container">
+                <span class="district-badge">Cuddalore</span>
+                <img src="DevanathaswamyTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Devanathaswamy'" class="card-image" alt="Devanathaswamy">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Devanathaswamy Temple</h2>
+                <p class="temple-desc">Divya Desam temple associated with Ramanujacharya. A quiet, spiritually intense Vishnu temple with deep Vaishnavite roots.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Devanathaswamy+Temple+Cuddalore" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="theerthamalai" data-district="dharmapuri">
+            <div class="card-image-container">
+                <span class="district-badge">Dharmapuri</span>
+                <img src="TheerthamalaiTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Theerthamalai'" class="card-image" alt="Theerthamalai">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Theerthamalai Temple</h2>
+                <p class="temple-desc">Shiva temple atop a hill, known for sacred springs. Believed to cure chronic ailments—faith meets nature.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Theerthamalai+Temple+Dharmapuri" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="abirami amman" data-district="dindigul">
+            <div class="card-image-container">
+                <span class="district-badge">Dindigul</span>
+                <img src="AbiramiAmmanTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Abirami+Amman'" class="card-image" alt="Abirami Amman">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Abirami Amman Temple</h2>
+                <p class="temple-desc">A strong Shakti temple focusing on feminine divine energy. Worshipped for courage, family welfare, and emotional strength.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Abirami+Amman+Temple+Dindigul" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="chennimalai murugan" data-district="erode">
+            <div class="card-image-container">
+                <span class="district-badge">Erode</span>
+                <img src="ChennimalaiMuruganTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Chennimalai'" class="card-image" alt="Chennimalai Murugan">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Chennimalai Murugan Temple</h2>
+                <p class="temple-desc">Hill temple linked to Valli–Murugan legend. Famous for snake worship traditions and peaceful hill views.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Chennimalai+Murugan+Temple+Erode" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="veera raghava perumal" data-district="kallakurichi">
+            <div class="card-image-container">
+                <span class="district-badge">Kallakurichi</span>
+                <img src="VeeraRaghavaPerumalTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Veera+Raghava'" class="card-image" alt="Veera Raghava Perumal">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Veera Raghava Perumal Temple</h2>
+                <p class="temple-desc">Ancient Vishnu temple with royal-era patronage. Calm, less commercial, spiritually pure.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Veera+Raghava+Perumal+Temple+Kallakurichi" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="ekambareswarar" data-district="kancheepuram">
+            <div class="card-image-container">
+                <span class="district-badge">Kancheepuram</span>
+                <img src="EkambareswararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Ekambareswarar'" class="card-image" alt="Ekambareswarar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Ekambareswarar Temple</h2>
+                <p class="temple-desc">Represents the Earth element among Pancha Bhoota temples. Massive temple complex with a sacred mango tree.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Ekambareswarar+Temple+Kancheepuram" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="kamakshi amman" data-district="kancheepuram">
+            <div class="card-image-container">
+                <span class="district-badge">Kancheepuram</span>
+                <img src="KamakshiAmmanTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Kamakshi+Amman'" class="card-image" alt="Kamakshi Amman">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Kamakshi Amman Temple</h2>
+                <p class="temple-desc">A prime Shakti Peetam. Considered extremely powerful for marriage, prosperity, and inner balance.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Kamakshi+Amman+Temple+Kancheepuram" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="bhagavathi amman" data-district="kanniyakumari">
+            <div class="card-image-container">
+                <span class="district-badge">Kanniyakumari</span>
+                <img src="BhagavathiAmmanTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Bhagavathi+Amman'" class="card-image" alt="Bhagavathi Amman">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Bhagavathi Amman Temple</h2>
+                <p class="temple-desc">Virgin goddess temple by the sea. Strong energy, especially during sunrise and sunset.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Bhagavathi+Amman+Temple+Kanniyakumari" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="thanumalayan" data-district="kanniyakumari">
+            <div class="card-image-container">
+                <span class="district-badge">Kanniyakumari</span>
+                <img src="ThanumalayanTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Thanumalayan'" class="card-image" alt="Thanumalayan">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Thanumalayan Temple</h2>
+                <p class="temple-desc">Unique temple worshipping Shiva, Vishnu, and Brahma together—rare theological unity.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Thanumalayan+Temple+Kanniyakumari" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="pasupatheeswarar" data-district="karur">
+            <div class="card-image-container">
+                <span class="district-badge">Karur</span>
+                <img src="PasupatheeswararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Pasupatheeswarar'" class="card-image" alt="Pasupatheeswarar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Pasupatheeswarar Temple</h2>
+                <p class="temple-desc">Shiva temple connected to Chola inscriptions. Known for peaceful darshan and strong historical roots.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Pasupatheeswarar+Temple+Karur" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="rayakottai murugan" data-district="krishnagiri">
+            <div class="card-image-container">
+                <span class="district-badge">Krishnagiri</span>
+                <img src="RayakottaiMuruganTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Rayakottai'" class="card-image" alt="Rayakottai Murugan">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Rayakottai Murugan Temple</h2>
+                <p class="temple-desc">A lesser-known Murugan temple surrounded by raw nature. Good for solitude and focused prayer.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Rayakottai+Murugan+Temple+Krishnagiri" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="meenakshi amman" data-district="madurai">
+            <div class="card-image-container">
+                <span class="district-badge">Madurai</span>
+                <img src="MeenakshiAmmanTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Meenakshi+Amman'" class="card-image" alt="Meenakshi Amman">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Meenakshi Amman Temple</h2>
+                <p class="temple-desc">Architectural and spiritual capital of Tamil Nadu. A living temple-city with unmatched energy.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Meenakshi+Amman+Temple+Madurai" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="alagar kovil" data-district="madurai">
+            <div class="card-image-container">
+                <span class="district-badge">Madurai</span>
+                <img src="AlagarKovil.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Alagar+Kovil'" class="card-image" alt="Alagar Kovil">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Alagar Kovil</h2>
+                <p class="temple-desc">Vishnu temple set in forested hills. Famous for Chithirai festival and divine procession.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Alagar+Kovil+Madurai" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="mayuranathaswamy" data-district="mayiladuthurai">
+            <div class="card-image-container">
+                <span class="district-badge">Mayiladuthurai</span>
+                <img src="MayuranathaswamyTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Mayuranathaswamy'" class="card-image" alt="Mayuranathaswamy">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Mayuranathaswamy Temple</h2>
+                <p class="temple-desc">Associated with relief from planetary doshas. Shiva worshipped as a protector from karma-related suffering.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Mayuranathaswamy+Temple+Mayiladuthurai" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="soundararaja perumal" data-district="nagapattinam">
+            <div class="card-image-container">
+                <span class="district-badge">Nagapattinam</span>
+                <img src="SoundararajaPerumalTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Soundararaja+Perumal'" class="card-image" alt="Soundararaja Perumal">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Soundararaja Perumal Temple</h2>
+                <p class="temple-desc">Ancient Divya Desam with serene coastal influence. Ideal for quiet Vishnu worship.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Soundararaja+Perumal+Temple+Nagapattinam" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="namakkal anjaneyar" data-district="namakkal">
+            <div class="card-image-container">
+                <span class="district-badge">Namakkal</span>
+                <img src="NamakkalAnjaneyarTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Namakkal+Anjaneyar'" class="card-image" alt="Namakkal Anjaneyar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Namakkal Anjaneyar Temple</h2>
+                <p class="temple-desc">Towering Hanuman idol carved from a single stone. Known for strength, courage, and exam success.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Namakkal+Anjaneyar+Temple+Namakkal" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+        
+        <div class="temple-card" data-name="siruvachur madura kaliamman" data-district="perambalur">
+            <div class="card-image-container">
+                <span class="district-badge">Perambalur</span>
+                <img src="SiruvachurMaduraKaliammanTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Kaliamman'" class="card-image" alt="Siruvachur Madura Kaliamman">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Siruvachur Madura Kaliamman Temple</h2>
+                <p class="temple-desc">Famous for night poojas and powerful Kali worship. People come here when nothing else works.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Siruvachur+Madura+Kaliamman+Temple+Perambalur" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="avudaiyarkoil" data-district="pudukkottai">
+            <div class="card-image-container">
+                <span class="district-badge">Pudukkottai</span>
+                <img src="Avudaiyarkoil.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Avudaiyarkoil'" class="card-image" alt="Avudaiyarkoil">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Avudaiyarkoil</h2>
+                <p class="temple-desc">No Shiva Lingam, no Nandi—pure philosophical Shaivism. Minimalism meets maximum depth.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Avudaiyarkoil+Pudukkottai" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="ramanathaswamy" data-district="ramanathapuram">
+            <div class="card-image-container">
+                <span class="district-badge">Ramanathapuram</span>
+                <img src="RamanathaswamyTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Ramanathaswamy'" class="card-image" alt="Ramanathaswamy">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Ramanathaswamy Temple</h2>
+                <p class="temple-desc">One of the Char Dham. Known for its sacred water wells and long corridors—spiritual detox guaranteed.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Ramanathaswamy+Temple+Ramanathapuram" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="balamurugan" data-district="ranipet">
+            <div class="card-image-container">
+                <span class="district-badge">Ranipet</span>
+                <img src="BalamuruganTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Balamurugan'" class="card-image" alt="Balamurugan">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Balamurugan Temple</h2>
+                <p class="temple-desc">Local Murugan shrine with strong community faith. Simple, effective, grounded.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Balamurugan+Temple+Ranipet" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="kottai mariamman" data-district="salem">
+            <div class="card-image-container">
+                <span class="district-badge">Salem</span>
+                <img src="KottaiMariammanTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Mariamman'" class="card-image" alt="Kottai Mariamman">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Kottai Mariamman Temple</h2>
+                <p class="temple-desc">Guardian goddess of Salem. Fierce energy, especially during festival days.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Kottai+Mariamman+Temple+Salem" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="pillayarpatti karpaga vinayagar" data-district="sivaganga">
+            <div class="card-image-container">
+                <span class="district-badge">Sivaganga</span>
+                <img src="PillayarpattiKarpagaVinayagarTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Pillayarpatti'" class="card-image" alt="Pillayarpatti Karpaga Vinayagar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Pillayarpatti Karpaga Vinayagar Temple</h2>
+                <p class="temple-desc">Rock-cut Vinayagar temple with a rare trunk position. Highly revered for wisdom and problem-solving.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Pillayarpatti+Karpaga+Vinayagar+Temple+Sivaganga" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="kasi viswanathar" data-district="tenkasi">
+            <div class="card-image-container">
+                <span class="district-badge">Tenkasi</span>
+                <img src="KasiViswanatharTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Kasi+Viswanathar'" class="card-image" alt="Kasi Viswanathar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Kasi Viswanathar Temple</h2>
+                <p class="temple-desc">Called “South Kasi.” Gives the spiritual effect of Varanasi without leaving Tamil Nadu.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Kasi+Viswanathar+Temple+Tenkasi" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="brihadeeswarar" data-district="thanjavur">
+            <div class="card-image-container">
+                <span class="district-badge">Thanjavur</span>
+                <img src="BrihadeeswararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Brihadeeswarar'" class="card-image" alt="Brihadeeswarar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Brihadeeswarar Temple</h2>
+                <p class="temple-desc">Engineering, devotion, and imperial power in stone. Timeless, unbeatable, non-negotiable visit.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Brihadeeswarar+Temple+Thanjavur" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="murugan" data-district="the nilgiris ooty">
+            <div class="card-image-container">
+                <span class="district-badge">The Nilgiris</span>
+                <img src="MuruganTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Murugan+Ooty'" class="card-image" alt="Murugan Temple">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Murugan Temple</h2>
+                <p class="temple-desc">Small but serene Murugan temple amid mist and hills. Spiritual calm > grandeur.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Murugan+Temple+Ooty" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="kuchanur chaneeswarar" data-district="theni">
+            <div class="card-image-container">
+                <span class="district-badge">Theni</span>
+                <img src="KuchanurChaneeswararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Chaneeswarar'" class="card-image" alt="Kuchanur Chaneeswarar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Kuchanur Chaneeswarar Temple</h2>
+                <p class="temple-desc">Dedicated solely to Saturn. People visit during Sade Sati and tough life phases.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Kuchanur+Chaneeswarar+Temple+Theni" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="kalugumalai murugan" data-district="thoothukudi">
+            <div class="card-image-container">
+                <span class="district-badge">Thoothukudi</span>
+                <img src="KalugumalaiMuruganTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Kalugumalai'" class="card-image" alt="Kalugumalai Murugan">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Kalugumalai Murugan Temple</h2>
+                <p class="temple-desc">Rock-cut Murugan temple shared with Jain monuments. Spiritual and historical crossover.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Kalugumalai+Murugan+Temple+Thoothukudi" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="ranganathaswamy" data-district="tiruchirappalli">
+            <div class="card-image-container">
+                <span class="district-badge">Tiruchirappalli</span>
+                <img src="RanganathaswamyTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Ranganathaswamy'" class="card-image" alt="Ranganathaswamy">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Ranganathaswamy Temple</h2>
+                <p class="temple-desc">Largest functioning temple complex in India. A city within walls—absolute Vaishnavite powerhouse.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Ranganathaswamy+Temple+Tiruchirappalli" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="rockfort ucchi pillayar" data-district="tiruchirappalli">
+            <div class="card-image-container">
+                <span class="district-badge">Tiruchirappalli</span>
+                <img src="RockfortUcchiPillayarTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Rockfort'" class="card-image" alt="Rockfort Ucchi Pillayar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Rockfort Ucchi Pillayar Temple</h2>
+                <p class="temple-desc">Vinayagar shrine atop a rock fortress. Climb tests your body; darshan resets your mind.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Rockfort+Ucchi+Pillayar+Temple+Tiruchirappalli" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="nellaiappar" data-district="tirunelveli">
+            <div class="card-image-container">
+                <span class="district-badge">Tirunelveli</span>
+                <img src="NellaiapparTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Nellaiappar'" class="card-image" alt="Nellaiappar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Nellaiappar Temple</h2>
+                <p class="temple-desc">Musical pillars, massive halls, deep Shaiva traditions. A complete temple experience.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Nellaiappar+Temple+Tirunelveli" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="brahmapureeswarar" data-district="tirupathur">
+            <div class="card-image-container">
+                <span class="district-badge">Tirupathur</span>
+                <img src="BrahmapureeswararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Brahmapureeswarar'" class="card-image" alt="Brahmapureeswarar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Brahmapureeswarar Temple</h2>
+                <p class="temple-desc">Linked to Brahma worship—rare in India. Visited for relief from fate-related issues.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Brahmapureeswarar+Temple+Tirupathur" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="avinashi lingeswarar" data-district="tiruppur">
+            <div class="card-image-container">
+                <span class="district-badge">Tiruppur</span>
+                <img src="AvinashiLingeswararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Avinashi+Lingeswarar'" class="card-image" alt="Avinashi Lingeswarar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Avinashi Lingeswarar Temple</h2>
+                <p class="temple-desc">Associated with resurrection legend. Worshipped for longevity and family well-being.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Avinashi+Lingeswarar+Temple+Tiruppur" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="veera raghava perumal" data-district="tiruvallur">
+            <div class="card-image-container">
+                <span class="district-badge">Tiruvallur</span>
+                <img src="VeeraRaghavaPerumalTempleTiruvallur.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Veera+Raghava'" class="card-image" alt="Veera Raghava Perumal">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Veera Raghava Perumal Temple</h2>
+                <p class="temple-desc">One of the 108 Divya Desams. Known for granting marriage and child-related boons.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Veera+Raghava+Perumal+Temple+Tiruvallur" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="arunachaleswarar" data-district="tiruvannamalai">
+            <div class="card-image-container">
+                <span class="district-badge">Tiruvannamalai</span>
+                <img src="ArunachaleswararTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Arunachaleswarar'" class="card-image" alt="Arunachaleswarar">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Arunachaleswarar Temple</h2>
+                <p class="temple-desc">Fire element of Pancha Bhoota. Girivalam here is not a walk—it’s a life audit.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Arunachaleswarar+Temple+Tiruvannamalai" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="thyagaraja" data-district="tiruvarur">
+            <div class="card-image-container">
+                <span class="district-badge">Tiruvarur</span>
+                <img src="ThyagarajaTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Thyagaraja'" class="card-image" alt="Thyagaraja Temple">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Thyagaraja Temple</h2>
+                <p class="temple-desc">Birthplace of Carnatic Trinity. Sacred dance form and deep Shaiva rituals.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Thyagaraja+Temple+Tiruvarur" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="sripuram golden" data-district="vellore">
+            <div class="card-image-container">
+                <span class="district-badge">Vellore</span>
+                <img src="SripuramGoldenTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Golden+Temple'" class="card-image" alt="Sripuram Golden Temple">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Sripuram Golden Temple</h2>
+                <p class="temple-desc">Modern spiritual architecture with disciplined path walking. Calm, clean, and focused.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Sripuram+Golden+Temple+Vellore" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="mailam murugan" data-district="viluppuram">
+            <div class="card-image-container">
+                <span class="district-badge">Viluppuram</span>
+                <img src="MailamMuruganTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Mailam'" class="card-image" alt="Mailam Murugan Temple">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Mailam Murugan Temple</h2>
+                <p class="temple-desc">Hill temple popular with devotees seeking quick solutions and blessings.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Mailam+Murugan+Temple+Viluppuram" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="temple-card" data-name="srivilliputhur andal" data-district="virudhunagar">
+            <div class="card-image-container">
+                <span class="district-badge">Virudhunagar</span>
+                <img src="SrivilliputhurAndalTemple.png" onerror="this.src='https://via.placeholder.com/600x400/631D22/B08D57?text=Andal+Temple'" class="card-image" alt="Srivilliputhur Andal Temple">
+            </div>
+            <div class="card-details">
+                <h2 class="temple-name">Srivilliputhur Andal Temple</h2>
+                <p class="temple-desc">Birthplace of Andal. Temple tower is the symbol of Tamil Nadu government—enough said.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Srivilliputhur+Andal+Temple+Virudhunagar" target="_blank" class="visit-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div id="noResults" class="no-results">
+            <i class="fas fa-search"></i>
+            <p>No temples found.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const templeCards = document.querySelectorAll('.temple-card');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            let hasResults = false;
+
+            templeCards.forEach(card => {
+                const name = card.getAttribute('data-name');
+                const district = card.getAttribute('data-district');
+
+                if (name.includes(searchTerm) || district.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (hasResults) {
+                noResults.style.display = 'none';
+            } else {
+                noResults.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

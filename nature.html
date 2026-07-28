@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nature Escapes of Tamil Nadu</title>
+    <meta name="theme-color" content="#2E7D32">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Nature Theme Palette */
+            --primary-nature: #2E7D32; /* Forest Green */
+            --secondary-accent: #4CAF50; /* Leaf Green */
+            --accent-light: #E8F5E9; /* Mint Breeze */
+            --background-earth: #F4F6F4;
+            --text-dark: #1B3320;
+            --text-muted: #4A6350;
+            --card-bg: #FFFFFF;
+            --shadow: 0 8px 20px rgba(46, 125, 50, 0.08);
+            --gold: #FFB300;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--background-earth);
+            color: var(--text-dark);
+            min-height: 100vh;
+            /* Subtle leaf pattern */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 15 Q45 5 45 25 Q45 45 30 55 Q15 45 15 25 Q15 5 30 15 Z' fill='none' stroke='%232E7D32' stroke-width='1' stroke-opacity='0.04'/%3E%3C/svg%3E");
+        }
+
+        /* Fixed Background Overlay */
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(244, 246, 244, 0.8) 0%, rgba(244, 246, 244, 0.98) 100%);
+            z-index: -1; backdrop-filter: blur(2px);
+        }
+
+        /* Header */
+        .header-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 15px 20px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+            border-bottom: 2px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .nav-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            color: var(--primary-nature);
+            font-size: 18px;
+            text-decoration: none;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(46, 125, 50, 0.08);
+            margin-right: 12px;
+            transition: 0.3s;
+        }
+
+        .back-btn:active {
+            background: rgba(46, 125, 50, 0.2);
+        }
+
+        .page-title {
+            font-family: 'Lora', serif;
+            color: var(--primary-nature);
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Search Bar */
+        .search-container { position: relative; }
+        .search-icon {
+            position: absolute; left: 15px; top: 50%;
+            transform: translateY(-50%); color: var(--secondary-accent);
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+            background: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        .search-input:focus { border-color: var(--primary-nature); box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.05); }
+
+        /* Content Area */
+        .content-container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 35px;
+        }
+
+        .category-title {
+            font-family: 'Lora', serif;
+            font-size: 15px;
+            color: #fff;
+            background: var(--primary-nature);
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+            border: 1px solid var(--secondary-accent);
+            letter-spacing: 0.5px;
+        }
+
+        .category-title i { margin-right: 6px; color: var(--accent-light); }
+
+        /* Nature Cards */
+        .place-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            transition: transform 0.2s ease;
+            overflow: hidden;
+        }
+
+        .place-card:active {
+            transform: scale(0.98);
+        }
+
+        .place-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 2px solid rgba(76, 175, 80, 0.2);
+            display: block;
+            background-color: #EAEAEA; 
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .place-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 10px;
+        }
+
+        .place-title {
+            font-family: 'Lora', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--primary-nature);
+            line-height: 1.3;
+        }
+
+        .rating {
+            font-size: 12px;
+            color: var(--gold);
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .place-details {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .place-details p { margin-bottom: 8px; }
+        .place-details i { width: 22px; color: var(--secondary-accent); text-align: center; font-size: 15px;}
+        .place-details strong { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;}
+
+        /* Location Button */
+        .location-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--accent-light);
+            color: var(--primary-nature);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        .location-btn i { margin-right: 6px; }
+        .location-btn:hover, .location-btn:active { background: var(--primary-nature); color: #fff; }
+
+        /* No Results Message */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <header class="header-container">
+        <div class="nav-top">
+            <a href="index.html" class="back-btn"><i class="fas fa-chevron-left"></i></a>
+            <div class="page-title">TN Nature Escapes</div>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search for hills, falls, beaches...">
+        </div>
+    </header>
+
+    <main class="content-container">
+        <div id="noResults" class="no-results">
+            <i class="fas fa-leaf fa-2x" style="margin-bottom: 10px; color: var(--secondary-accent);"></i><br>
+            No natural wonders found. Try a different search.
+        </div>
+
+        <section class="category-section">
+            <h2 class="category-title"><i class="fas fa-mountain"></i> Hill Stations</h2>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1595844730298-b960fa31e3cc?auto=format&fit=crop&w=600&q=80" alt="Ooty Nilgiris" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Ooty (Nilgiris)</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Tea gardens, toy train, cold climate</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Nilgiris District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Ooty+Tamil+Nadu" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1590326442603-5cd2e28a5ff6?auto=format&fit=crop&w=600&q=80" alt="Kodaikanal Lake" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Kodaikanal</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Lake, pine forest, romantic climate</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Dindigul District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Kodaikanal+Tamil+Nadu" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1623126445524-7484dfc7461e?auto=format&fit=crop&w=600&q=80" alt="Yercaud Hills" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Yercaud</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Budget hill station, coffee estates</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Salem District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Yercaud+Tamil+Nadu" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1621256330950-c650e6cc39a9?auto=format&fit=crop&w=600&q=80" alt="Coonoor Tea Estates" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Coonoor</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Less crowded than Ooty, scenic views</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Nilgiris District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Coonoor+Tamil+Nadu" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1628032483838-89c5658e4e94?auto=format&fit=crop&w=600&q=80" alt="Valparai Hairpin Bends" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Valparai</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> 40 hairpin bends, wildlife, untouched nature</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Coimbatore District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Valparai+Tamil+Nadu" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title"><i class="fas fa-water"></i> Waterfalls</h2>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?auto=format&fit=crop&w=600&q=80" alt="Hogenakkal Waterfalls" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Hogenakkal Falls</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> “Niagara of India”, coracle ride</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Dharmapuri District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Hogenakkal+Falls" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1432405972618-c60b02422dc5?auto=format&fit=crop&w=600&q=80" alt="Courtallam Waterfalls" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Courtallam Falls</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Medicinal water, multiple falls</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Tenkasi District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Courtallam+Falls" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1506501139174-099022df5260?auto=format&fit=crop&w=600&q=80" alt="Siruvani Falls" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Siruvani Waterfalls</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Sweetest water in India</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Coimbatore District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Siruvani+Waterfalls" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=600&q=80" alt="Monkey Falls Nature" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Monkey Falls</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Easy access, natural bathing spot</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Near Pollachi</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Monkey+Falls+Pollachi" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title"><i class="fas fa-umbrella-beach"></i> Beaches</h2>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1625723041951-177bf0e38a39?auto=format&fit=crop&w=600&q=80" alt="Marina Beach Chennai" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Marina Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> 2nd longest urban beach in the world</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Chennai</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Marina+Beach+Chennai" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1596895111956-bf57059e00fa?auto=format&fit=crop&w=600&q=80" alt="Rameswaram Ocean" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Rameswaram Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Crystal clear water, deep spiritual vibe</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Ramanathapuram District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Rameswaram+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1563581898114-111d4d3d7fec?auto=format&fit=crop&w=600&q=80" alt="Kanyakumari Coast" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Kanyakumari Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> 3 seas meet (Bay of Bengal, Arabian Sea, Indian Ocean)</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Kanyakumari</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Kanyakumari" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title"><i class="fas fa-tree"></i> Forests & Wildlife</h2>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1563606684-5f50fbd9e20a?auto=format&fit=crop&w=600&q=80" alt="Mudumalai Elephant Safari" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Mudumalai National Park</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Elephants, tigers, safari experiences</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Nilgiris District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Mudumalai+National+Park" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1542640244-7e672d6cb466?auto=format&fit=crop&w=600&q=80" alt="Topslip Forest Dense" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Topslip (Anamalai)</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Dense forest, peaceful eco stays</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Coimbatore District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Topslip+Anamalai" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1614088921808-16e6d16cc1aa?auto=format&fit=crop&w=600&q=80" alt="Guindy National Park Deer" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Guindy National Park</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Unique national park right inside the city</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Chennai</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Guindy+National+Park" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title"><i class="fas fa-compass"></i> Unique Spots</h2>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1601614392949-fa0812b1897b?auto=format&fit=crop&w=600&q=80" alt="Yelagiri Trekking" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Yelagiri Hills</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Trekking, paragliding, adventure hub</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Tirupattur District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Yelagiri+Hills" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb65?auto=format&fit=crop&w=600&q=80" alt="Kolli Hills Road" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Kolli Hills</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> 70 hairpin bends, mysterious secret vibe</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Namakkal District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Kolli+Hills" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1544322442-f38b2512f47c?auto=format&fit=crop&w=600&q=80" alt="Meghamalai Clouds" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Meghamalai</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Less crowded heaven, clouds literally touch land</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Theni District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Meghamalai" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1629828456254-4f815bc1d102?auto=format&fit=crop&w=600&q=80" alt="Pichavaram Mangrove Trees" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Pichavaram Mangrove</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Mangrove boating (like a mini Amazon)</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Cuddalore District</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Pichavaram+Mangrove+Forest" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1605389478144-8df604deccce?auto=format&fit=crop&w=600&q=80" alt="Dhanushkodi Land Ends" class="place-img">
+                <div class="card-content">
+                    <div class="place-header">
+                        <h3 class="place-title">Dhanushkodi</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="place-details">
+                        <p><strong><i class="fas fa-sparkles"></i> Special:</strong> Land ends, sea on both sides. Ghost town vibes.</p>
+                        <p><strong><i class="fas fa-map-pin"></i> Location:</strong> Rameswaram</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Dhanushkodi" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const categorySections = document.querySelectorAll('.category-section');
+            const noResultsMsg = document.getElementById('noResults');
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                let totalVisibleCards = 0;
+
+                categorySections.forEach(section => {
+                    const categoryTitle = section.querySelector('.category-title').innerText.toLowerCase();
+                    const placeCards = section.querySelectorAll('.place-card');
+                    let sectionHasVisibleCards = false;
+
+                    const categoryMatches = categoryTitle.includes(searchTerm);
+
+                    placeCards.forEach(card => {
+                        const placeTitle = card.querySelector('.place-title').innerText.toLowerCase();
+                        const placeDetails = card.querySelector('.place-details').innerText.toLowerCase();
+                        
+                        // Check if title, category, or location/special details match
+                        if (categoryMatches || placeTitle.includes(searchTerm) || placeDetails.includes(searchTerm)) {
+                            card.style.display = 'block';
+                            sectionHasVisibleCards = true;
+                            totalVisibleCards++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    section.style.display = sectionHasVisibleCards ? 'block' : 'none';
+                });
+
+                noResultsMsg.style.display = totalVisibleCards === 0 ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

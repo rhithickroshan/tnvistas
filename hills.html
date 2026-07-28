@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Hills of Tamil Nadu</title>
+    <meta name="theme-color" content="#1B4332">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-green: #1B4332; /* Deep forest green */
+            --secondary-wood: #8B5A2B; /* Earthy wood brown */
+            --background-mist: #EAF0EC; /* Soft misty green-white */
+            --text-dark: #1A2421;
+            --text-light: #FFFFFF;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 4px 15px rgba(27, 67, 50, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: var(--background-mist);
+            color: var(--text-dark);
+            min-height: 100vh;
+            /* Mountain/Pine pattern texture */
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 5l15 25H5L20 5zm0 10l8 13h-16l8-13z' fill='%238b5a2b' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Fixed Background Video */
+        #video-background-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+        }
+        #video-background { width: 100%; height: 100%; object-fit: cover; }
+        .video-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(234, 240, 236, 0.92); z-index: -1; backdrop-filter: blur(3px);
+        }
+
+        /* Header */
+        .header-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(234, 240, 236, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(139, 90, 43, 0.3);
+        }
+
+        .nav-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            color: var(--primary-green);
+            font-size: 20px;
+            text-decoration: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(139, 90, 43, 0.1);
+            margin-right: 15px;
+        }
+
+        .page-title {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--primary-green);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+        }
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-wood);
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 25px;
+            border: 1px solid var(--secondary-wood);
+            background: #fff;
+            font-family: 'Merriweather', serif;
+            font-size: 14px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .search-input:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.1);
+        }
+
+        /* Hill List */
+        .content-container {
+            padding: 20px;
+            padding-bottom: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hill-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(139, 90, 43, 0.2);
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-image-container {
+            height: 180px;
+            width: 100%;
+            background-color: #ccd5d0;
+            position: relative;
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .district-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-green);
+            color: var(--text-light);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .card-details {
+            padding: 20px;
+        }
+
+        .hill-name {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--primary-green);
+            font-size: 18px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .hill-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #4a5c54;
+            margin-bottom: 10px;
+        }
+
+        .hill-fame {
+            font-size: 12px;
+            color: #d35400;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .hill-note {
+            font-size: 13px;
+            font-style: italic;
+            color: var(--secondary-wood);
+            background: rgba(139, 90, 43, 0.05);
+            padding: 8px 12px;
+            border-left: 3px solid var(--secondary-wood);
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 15px;
+        }
+
+        .action-row {
+            padding: 0 20px 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .map-btn {
+            color: var(--primary-green);
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(27, 67, 50, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        .map-btn:hover {
+            background: rgba(27, 67, 50, 0.2);
+        }
+        
+        /* Empty State */
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--secondary-wood);
+            display: none;
+        }
+        .no-results i { font-size: 40px; margin-bottom: 15px; opacity: 0.5; }
+        
+    </style>
+</head>
+<body>
+
+    <div id="video-background-container">
+        <div class="video-overlay"></div>
+        <video autoplay muted loop playsinline id="video-background">
+            <source src="back.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="header-container">
+        <div class="nav-top">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="page-title">Hills of TN</h1>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search hill station or district...">
+        </div>
+    </div>
+
+    <div class="content-container" id="hillList">
+        
+        <div class="hill-card" data-name="ooty nilgiri hills" data-district="nilgiris">
+            <div class="card-image-container">
+                <span class="district-badge">Nilgiris</span>
+                <img src="ooty.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Ooty'" class="card-image" alt="Ooty">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Ooty (Nilgiri Hills)</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥🔥🔥</div>
+                <p class="hill-desc">Tea estates, cold weather, British-era vibe. The most famous hill station in Tamil Nadu.</p>
+                <p class="hill-note">👉 This is the "brand ambassador" of TN hills.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Ooty" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="kodaikanal palani hills" data-district="dindigul">
+            <div class="card-image-container">
+                <span class="district-badge">Dindigul</span>
+                <img src="kodaikanal.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Kodaikanal'" class="card-image" alt="Kodaikanal">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Kodaikanal (Palani Hills)</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥🔥🔥</div>
+                <p class="hill-desc">Misty climate, beautiful lake, and a top romantic spot.</p>
+                <p class="hill-note">👉 More peaceful than Ooty, but equally iconic.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Kodaikanal" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="yercaud shevaroy hills" data-district="salem">
+            <div class="card-image-container">
+                <span class="district-badge">Salem</span>
+                <img src="yercaud.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Yercaud'" class="card-image" alt="Yercaud">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Yercaud (Shevaroy Hills)</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥</div>
+                <p class="hill-desc">Lush coffee estates and a great budget-friendly hill station.</p>
+                <p class="hill-note">👉 "Middle-class Ooty" but honestly worth it.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Yercaud" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="yelagiri hills" data-district="tirupattur">
+            <div class="card-image-container">
+                <span class="district-badge">Tirupattur</span>
+                <img src="yelagiri.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Yelagiri'" class="card-image" alt="Yelagiri">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Yelagiri Hills</h2>
+                <div class="hill-fame">Fame: 🔥🔥</div>
+                <p class="hill-desc">Small hills offering great adventure activities and trekking trails.</p>
+                <p class="hill-note">👉 Quick getaway, not a hardcore hill station.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Yelagiri+Hills" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="kolli hills kollimalai" data-district="namakkal">
+            <div class="card-image-container">
+                <span class="district-badge">Namakkal</span>
+                <img src="kolli.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Kolli+Hills'" class="card-image" alt="Kolli Hills">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Kolli Hills (Kollimalai)</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥</div>
+                <p class="hill-desc">Famous for its 70 continuous hairpin bends and spectacular waterfalls.</p>
+                <p class="hill-note">👉 Dangerous roads + raw nature = thrill package.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Kolli+Hills" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="valparai anaimalai hills" data-district="coimbatore">
+            <div class="card-image-container">
+                <span class="district-badge">Coimbatore</span>
+                <img src="valparai.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Valparai'" class="card-image" alt="Valparai">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Valparai (Anaimalai Hills)</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥</div>
+                <p class="hill-desc">Rich in wildlife, endless tea estates, and notably less crowded.</p>
+                <p class="hill-note">👉 Feels like a secret version of Ooty.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Valparai" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="coonoor nilgiris" data-district="nilgiris">
+            <div class="card-image-container">
+                <span class="district-badge">Nilgiris</span>
+                <img src="coonoor.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Coonoor'" class="card-image" alt="Coonoor">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Coonoor (Nilgiris)</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥</div>
+                <p class="hill-desc">Calm environment enveloped in vast, scenic tea gardens.</p>
+                <p class="hill-note">👉 Ooty without the chaos.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Coonoor" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="kotagiri nilgiris" data-district="nilgiris">
+            <div class="card-image-container">
+                <span class="district-badge">Nilgiris</span>
+                <img src="kotagiri.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Kotagiri'" class="card-image" alt="Kotagiri">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Kotagiri (Nilgiris)</h2>
+                <div class="hill-fame">Fame: 🔥🔥</div>
+                <p class="hill-desc">Known for excellent trekking trails and profound silence.</p>
+                <p class="hill-note">👉 Peace lovers' headquarters.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Kotagiri" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="meghamalai high wavy mountains" data-district="theni">
+            <div class="card-image-container">
+                <span class="district-badge">Theni</span>
+                <img src="meghamalai.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Meghamalai'" class="card-image" alt="Meghamalai">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Meghamalai (High Wavy Mountains)</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥</div>
+                <p class="hill-desc">Untouched forest hills with deep valleys and fresh air.</p>
+                <p class="hill-note">👉 Cinematic, still not crowded (rare combo).</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Meghamalai" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="sirumalai hills" data-district="dindigul">
+            <div class="card-image-container">
+                <span class="district-badge">Dindigul</span>
+                <img src="sirumalai.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Sirumalai'" class="card-image" alt="Sirumalai">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Sirumalai Hills</h2>
+                <div class="hill-fame">Fame: 🔥🔥</div>
+                <p class="hill-desc">Dense forest cover offering perfectly calm vibes away from the city.</p>
+                <p class="hill-note">👉 Hidden chill zone.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Sirumalai" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="javadi hills" data-district="tirupattur vellore">
+            <div class="card-image-container">
+                <span class="district-badge">Tirupattur / Vellore</span>
+                <img src="javadi.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Javadi+Hills'" class="card-image" alt="Javadi Hills">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Javadi Hills</h2>
+                <div class="hill-fame">Fame: 🔥🔥</div>
+                <p class="hill-desc">A beautiful tribal area characterized by thick forests and raw nature.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Javadi+Hills" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="kalrayan hills" data-district="kallakurichi">
+            <div class="card-image-container">
+                <span class="district-badge">Kallakurichi</span>
+                <img src="kalrayan.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Kalrayan+Hills'" class="card-image" alt="Kalrayan Hills">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Kalrayan Hills</h2>
+                <div class="hill-fame">Fame: 🔥🔥</div>
+                <p class="hill-desc">Remote hills known for traditional agriculture and undisturbed landscapes.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Kalrayan+Hills" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="velliangiri hills" data-district="coimbatore">
+            <div class="card-image-container">
+                <span class="district-badge">Coimbatore</span>
+                <img src="velliangiri.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Velliangiri'" class="card-image" alt="Velliangiri Hills">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Velliangiri Hills</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥</div>
+                <p class="hill-desc">A highly revered spiritual trekking destination requiring endurance and faith.</p>
+                <p class="hill-note">👉 Called "South Kailash".</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Velliangiri+Hills" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div class="hill-card" data-name="sathuragiri hills" data-district="madurai">
+            <div class="card-image-container">
+                <span class="district-badge">Madurai</span>
+                <img src="sathuragiri.png" onerror="this.src='https://via.placeholder.com/600x400/1B4332/EAF0EC?text=Sathuragiri'" class="card-image" alt="Sathuragiri Hills">
+            </div>
+            <div class="card-details">
+                <h2 class="hill-name">Sathuragiri Hills</h2>
+                <div class="hill-fame">Fame: 🔥🔥🔥</div>
+                <p class="hill-desc">A sacred hill trek known as the abode of Siddhars. Deeply spiritual and physically demanding.</p>
+            </div>
+            <div class="action-row">
+                <a href="https://maps.google.com/?q=Sathuragiri" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Map</a>
+            </div>
+        </div>
+
+        <div id="noResults" class="no-results">
+            <i class="fas fa-search"></i>
+            <p>No hills found.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const hillCards = document.querySelectorAll('.hill-card');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            let hasResults = false;
+
+            hillCards.forEach(card => {
+                const name = card.getAttribute('data-name');
+                const district = card.getAttribute('data-district');
+
+                if (name.includes(searchTerm) || district.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (hasResults) {
+                noResults.style.display = 'none';
+            } else {
+                noResults.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

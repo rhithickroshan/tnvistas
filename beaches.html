@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Beaches of Tamil Nadu</title>
+    <meta name="theme-color" content="#005A8D">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Coastal Theme Palette */
+            --primary-ocean: #005A8D; /* Deep Blue */
+            --secondary-sand: #D4A373; /* Sandy Gold */
+            --accent-foam: #E0F2FE; /* Light Blue/White */
+            --background-breeze: #F4F8FA;
+            --text-dark: #1A2421;
+            --text-muted: #556B7D;
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --shadow: 0 8px 20px rgba(0, 90, 141, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: var(--background-breeze);
+            color: var(--text-dark);
+            min-height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 Q 15 15, 30 30 T 60 30' fill='none' stroke='%23005a8d' stroke-width='1' stroke-opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        /* Fixed Background */
+        .video-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(244, 248, 250, 0.8) 0%, rgba(244, 248, 250, 0.98) 100%);
+            z-index: -1; backdrop-filter: blur(2px);
+        }
+
+        /* Header */
+        .header-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            padding: 15px 20px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0, 90, 141, 0.1);
+        }
+
+        .nav-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            color: var(--primary-ocean);
+            font-size: 18px;
+            text-decoration: none;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(0, 90, 141, 0.08);
+            margin-right: 12px;
+            transition: 0.3s;
+        }
+
+        .back-btn:active {
+            background: rgba(0, 90, 141, 0.2);
+        }
+
+        .page-title {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--primary-ocean);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Search Bar */
+        .search-container { position: relative; }
+        .search-icon {
+            position: absolute; left: 15px; top: 50%;
+            transform: translateY(-50%); color: var(--secondary-sand);
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 163, 115, 0.3);
+            background: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        .search-input:focus { border-color: var(--primary-ocean); box-shadow: 0 0 0 4px rgba(0, 90, 141, 0.05); }
+
+        /* Content Area */
+        .content-container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        /* District Sections */
+        .district-section {
+            margin-bottom: 35px;
+        }
+
+        .district-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 16px;
+            color: #fff;
+            background: var(--primary-ocean);
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 90, 141, 0.2);
+        }
+
+        .district-title i { margin-right: 6px; color: var(--secondary-sand); }
+
+        /* Beach Cards */
+        .beach-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 90, 141, 0.05);
+            transition: transform 0.2s ease;
+            overflow: hidden; /* Keeps image inside rounded corners */
+        }
+
+        .beach-card:active {
+            transform: scale(0.98);
+        }
+
+        .beach-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: block;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .beach-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 10px;
+        }
+
+        .beach-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-ocean);
+            line-height: 1.4;
+        }
+
+        .rating {
+            font-size: 12px;
+            color: #FFD700;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .beach-details {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .beach-details p { margin-bottom: 8px; }
+        .beach-details i { width: 20px; color: var(--secondary-sand); text-align: center; }
+        .beach-details strong { color: var(--text-muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;}
+
+        /* Location Button */
+        .location-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--accent-foam);
+            color: var(--primary-ocean);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 1px solid rgba(0, 90, 141, 0.1);
+        }
+
+        .location-btn i { margin-right: 6px; }
+        .location-btn:hover, .location-btn:active { background: var(--primary-ocean); color: #fff; }
+
+        /* No Results Message */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-overlay"></div>
+
+    <header class="header-container">
+        <div class="nav-top">
+            <a href="#" class="back-btn"><i class="fas fa-chevron-left"></i></a>
+            <div class="page-title">Tamil Nadu Beaches</div>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by district or beach name...">
+        </div>
+    </header>
+
+    <main class="content-container">
+        <div id="noResults" class="no-results">
+            <i class="fas fa-umbrella-beach fa-2x" style="margin-bottom: 10px; color: var(--secondary-sand);"></i><br>
+            No beaches found. Try a different search.
+        </div>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Chennai District</h2>
+            
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Marina Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">1. Marina Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> 2nd longest urban beach in the world</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Sunrise, street food, lighthouse view</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Marina+Beach+Chennai" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?auto=format&fit=crop&w=600&q=80" alt="Elliot's Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">2. Elliot’s Beach (Besant Nagar)</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Clean & peaceful vibe</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Cafes, hangout spot for youth</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Elliots+Beach+Chennai" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Thiruvanmiyur Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">3. Thiruvanmiyur Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Less crowded</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Peaceful walks</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Thiruvanmiyur+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=600&q=80" alt="Neelankarai Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">4. Neelankarai Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Calm and clean</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Elite residential coastal area</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Neelankarai+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1437719417032-8595fd9e9dc6?auto=format&fit=crop&w=600&q=80" alt="Injambakkam Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">5. Injambakkam Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Hidden beach</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Very less crowd</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Injambakkam+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Chengalpattu (ECR Side) 🔥</h2>
+            
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=600&q=80" alt="Kovalam Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">6. Kovalam Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Fishing village + surfing</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Water sports</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Kovalam+Beach+Tamil+Nadu" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80" alt="Mahabalipuram Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">7. Mahabalipuram Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> UNESCO heritage (Shore Temple)</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Rock carvings + beach combo</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Mahabalipuram+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=600&q=80" alt="Sadras Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">8. Sadras Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Dutch fort ruins</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> History + solitude</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Sadras+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Cuddalore District</h2>
+            
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1518098268026-4e89f1a2cb8e?auto=format&fit=crop&w=600&q=80" alt="Silver Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">9. Silver Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> One of the longest beaches</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Wide sandy stretch</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Silver+Beach+Cuddalore" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1475506631979-72412c606f4d?auto=format&fit=crop&w=600&q=80" alt="Devanampattinam Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">10. Devanampattinam Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> River-sea meeting point</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Scenic calm environment</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Devanampattinam+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Nagapattinam / Mayiladuthurai</h2>
+            
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1521639077695-1f19810842e8?auto=format&fit=crop&w=600&q=80" alt="Poompuhar Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">11. Poompuhar Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Ancient Chola port city</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Cultural history</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Poompuhar+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1596328546171-77e37b5f8eae?auto=format&fit=crop&w=600&q=80" alt="Nagapattinam Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">12. Nagapattinam Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Fishing harbor</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Local coastal life</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Nagapattinam+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Ramanathapuram District</h2>
+            
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Dhanushkodi Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">13. Dhanushkodi Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Ghost town + Ram Setu legend</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Bay of Bengal & Arabian Sea meet</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Dhanushkodi+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80" alt="Ariyaman Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">14. Ariyaman Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Safe shallow waters</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Family-friendly</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Ariyaman+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Tuticorin (Thoothukudi)</h2>
+            
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=600&q=80" alt="Thoothukudi Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">15. Thoothukudi Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Port city</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Ship views</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Thoothukudi+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="district-section">
+            <h2 class="district-title"><i class="fas fa-map-pin"></i> Kanyakumari District 🔥</h2>
+            
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1455668977114-12479e000d6e?auto=format&fit=crop&w=600&q=80" alt="Kanyakumari Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">16. Kanyakumari Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Southernmost tip of India</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> 3 seas meet (Bay of Bengal, Arabian Sea, Indian Ocean)</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Kanyakumari+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=600&q=80" alt="Sanguthurai Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">17. Sanguthurai Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Clean & hidden</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> White sand + lighthouse</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Sanguthurai+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+
+            <div class="beach-card">
+                <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&fit=crop&w=600&q=80" alt="Sothavilai Beach" class="beach-img">
+                <div class="card-content">
+                    <div class="beach-header">
+                        <h3 class="beach-title">18. Sothavilai Beach</h3>
+                        <div class="rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="beach-details">
+                        <p><strong><i class="fas fa-star"></i> Famous for:</strong> Longest beach in Kanyakumari</p>
+                        <p><strong><i class="fas fa-bullseye"></i> Special:</strong> Windmills + long drive</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Sothavilai+Beach" target="_blank" class="location-btn"><i class="fas fa-location-arrow"></i> View on Map</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const districtSections = document.querySelectorAll('.district-section');
+            const noResultsMsg = document.getElementById('noResults');
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                let totalVisibleCards = 0;
+
+                districtSections.forEach(section => {
+                    const districtTitle = section.querySelector('.district-title').innerText.toLowerCase();
+                    const beachCards = section.querySelectorAll('.beach-card');
+                    let sectionHasVisibleCards = false;
+
+                    // Check if the entire district matches the search term
+                    const districtMatches = districtTitle.includes(searchTerm);
+
+                    beachCards.forEach(card => {
+                        const beachTitle = card.querySelector('.beach-title').innerText.toLowerCase();
+                        
+                        // Show card if district matches OR specific beach matches
+                        if (districtMatches || beachTitle.includes(searchTerm)) {
+                            card.style.display = 'block';
+                            sectionHasVisibleCards = true;
+                            totalVisibleCards++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    // Hide the entire section if no cards match inside it
+                    section.style.display = sectionHasVisibleCards ? 'block' : 'none';
+                });
+
+                // Show "No Results" message if nothing matches
+                noResultsMsg.style.display = totalVisibleCards === 0 ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
